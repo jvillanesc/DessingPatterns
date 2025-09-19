@@ -1,0 +1,403 @@
+{
+	"info": {
+		"_postman_id": "biblioteca-api-collection",
+		"name": "Biblioteca API - Design Patterns",
+		"description": "Colección completa para probar la API de biblioteca que demuestra patrones de diseño",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Libros",
+			"item": [
+				{
+					"name": "Agregar Libro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Cien años de soledad\",\n  \"autor\": \"Gabriel García Márquez\",\n  \"tipo\": \"FICCION\",\n  \"formato\": \"FISICO\",\n  \"descripcion\": \"Obra maestra del realismo mágico\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "Agregar Libro Digital",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"El arte de la programación\",\n  \"autor\": \"Donald Knuth\",\n  \"tipo\": \"NO_FICCION\",\n  \"formato\": \"DIGITAL\",\n  \"descripcion\": \"Guía fundamental de algoritmos y programación\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Todos los Libros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Libros Disponibles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/disponibles",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"disponibles"
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener Libro por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/{{libroId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"{{libroId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Libro",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Cien años de soledad - Edición Actualizada\",\n  \"autor\": \"Gabriel García Márquez\",\n  \"descripcion\": \"Obra maestra del realismo mágico latinoamericano\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/{{libroId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"{{libroId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Eliminar Libro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/{{libroId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"{{libroId}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Búsquedas",
+			"item": [
+				{
+					"name": "Buscar por Título",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/buscar?searchTerm=soledad&searchType=title",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"buscar"
+							],
+							"query": [
+								{
+									"key": "searchTerm",
+									"value": "soledad"
+								},
+								{
+									"key": "searchType",
+									"value": "title"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Buscar por Autor",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/buscar?searchTerm=García&searchType=autor",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"buscar"
+							],
+							"query": [
+								{
+									"key": "searchTerm",
+									"value": "García"
+								},
+								{
+									"key": "searchType",
+									"value": "autor"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Búsqueda Combinada",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/buscar?searchTerm=programación&searchType=combined",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"buscar"
+							],
+							"query": [
+								{
+									"key": "searchTerm",
+									"value": "programación"
+								},
+								{
+									"key": "searchType",
+									"value": "combined"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Préstamos",
+			"item": [
+				{
+					"name": "Prestar Libro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prestatario\": \"Juan Pérez\",\n  \"diasPrestamo\": 14\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/{{libroId}}/prestar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"{{libroId}}",
+								"prestar"
+							]
+						}
+					}
+				},
+				{
+					"name": "Prestar Libro (30 días)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prestatario\": \"María García\",\n  \"diasPrestamo\": 30\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/{{libroId}}/prestar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"{{libroId}}",
+								"prestar"
+							]
+						}
+					}
+				},
+				{
+					"name": "Devolver Libro",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/libros/{{libroId}}/devolver",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"libros",
+								"{{libroId}}",
+								"devolver"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Estadísticas",
+			"item": [
+				{
+					"name": "Obtener Estadísticas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/biblioteca/estadisticas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"biblioteca",
+								"estadisticas"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "libroId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
+
